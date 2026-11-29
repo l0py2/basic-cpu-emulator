@@ -7,15 +7,15 @@ CFLAGS := -Wall
 all: $(OUT)
 
 clean:
-	$(RM) -r $(OUT_DIR) *.bin $(OUT)
+	$(RM) -r $(OUT_DIR) $(OUT)
 
-view-%: %.bin
+view-%: $(OUT_DIR)/%.bin
 	hexdump -x $<
 
-run-%: %.bin auto-cpu
+run-%: $(OUT_DIR)/%.bin auto-cpu
 	./auto-cpu $<
 
-debug-%: %.bin debug-cpu
+debug-%: $(OUT_DIR)/%.bin debug-cpu
 	./debug-cpu $<
 
 debug-cpu: $(OUT_DIR)/debug-cpu.o $(OUT_DIR)/cpu-ui.o $(OUT_DIR)/cpu-core.o
@@ -42,11 +42,11 @@ $(OUT_DIR)/display.o: devices/display.c cpu/is.h
 $(OUT_DIR)/%.o: */%.c | $(OUT_DIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-%.bin: examples/%.s assembler/assembler.py
+$(OUT_DIR)/%.bin: examples/%.s assembler/assembler.py | $(OUT_DIR)
 	./assembler/assembler.py $< $@
 
 $(OUT_DIR):
 	mkdir -p $(OUT_DIR)
 
-.NOTINTERMEDIATE: %.bin
+.NOTINTERMEDIATE: $(OUT_DIR)/%.bin
 .PHONY: all clean run run-example view-example
