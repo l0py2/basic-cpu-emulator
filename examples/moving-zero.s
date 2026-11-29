@@ -31,7 +31,6 @@ main_loop:
 	dec_check:
 		BRNE R1 R2 dec_loop
 
-	LDI R1 65
 	CALL move_down
 
 	JUMP main_loop

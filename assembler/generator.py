@@ -116,9 +116,23 @@ class Generator:
                                 | self.consume_register() << 3
                                 | self.consume_register() << 6
                             )
+                        case 'SUB':
+                            self.program.append(
+                                self.instructions['SUB']
+                                | self.consume_register()
+                                | self.consume_register() << 3
+                                | self.consume_register() << 6
+                            )
                         case 'MULT':
                             self.program.append(
                                 self.instructions['MULT']
+                                | self.consume_register()
+                                | self.consume_register() << 3
+                                | self.consume_register() << 6
+                            )
+                        case 'DIV':
+                            self.program.append(
+                                self.instructions['DIV']
                                 | self.consume_register()
                                 | self.consume_register() << 3
                                 | self.consume_register() << 6
@@ -136,6 +150,13 @@ class Generator:
                         case 'BRNE':
                             self.program.append(
                                 self.instructions['BRNE']
+                                | self.consume_register()
+                                | self.consume_register() << 3
+                            )
+                            self.program.append(self.consume_value())
+                        case 'BRGE':
+                            self.program.append(
+                                self.instructions['BRGE']
                                 | self.consume_register()
                                 | self.consume_register() << 3
                             )
