@@ -109,34 +109,48 @@ void execute() {
 			cpu->pc++;
 			break;
 		case JUMP:
-			cpu->pc = cpu->registers[iregister1];
+			cpu->pc = cpu->memory[cpu->pc + 1];
 			break;
 		case BREQ:
-			if(cpu->registers[iregister2] == cpu->registers[iregister3]) {
-				cpu->pc = cpu->registers[iregister1];
+			if(cpu->registers[iregister1] == cpu->registers[iregister2]) {
+				cpu->pc = cpu->memory[cpu->pc + 1];
 			} else {
-				cpu->pc++;
+				cpu->pc += 2;
 			}
 			break;
 		case BRNE:
-			if(cpu->registers[iregister2] != cpu->registers[iregister3]) {
-				cpu->pc = cpu->registers[iregister1];
+			if(cpu->registers[iregister1] != cpu->registers[iregister2]) {
+				cpu->pc = cpu->memory[cpu->pc + 1];
 			} else {
-				cpu->pc++;
+				cpu->pc += 2;
 			}
 			break;
 		case BRGT:
-			if(cpu->registers[iregister2] > cpu->registers[iregister3]) {
-				cpu->pc = cpu->registers[iregister1];
+			if(cpu->registers[iregister1] > cpu->registers[iregister2]) {
+				cpu->pc = cpu->memory[cpu->pc + 1];
 			} else {
-				cpu->pc++;
+				cpu->pc += 2;
+			}
+			break;
+		case BRGE:
+			if(cpu->registers[iregister1] >= cpu->registers[iregister2]) {
+				cpu->pc = cpu->memory[cpu->pc + 1];
+			} else {
+				cpu->pc += 2;
 			}
 			break;
 		case BRLT:
-			if(cpu->registers[iregister2] < cpu->registers[iregister3]) {
-				cpu->pc = cpu->registers[iregister1];
+			if(cpu->registers[iregister1] < cpu->registers[iregister2]) {
+				cpu->pc = cpu->memory[cpu->pc + 1];
 			} else {
-				cpu->pc++;
+				cpu->pc += 2;
+			}
+			break;
+		case BRLE:
+			if(cpu->registers[iregister1] <= cpu->registers[iregister2]) {
+				cpu->pc = cpu->memory[cpu->pc + 1];
+			} else {
+				cpu->pc += 2;
 			}
 			break;
 		case LDM:
@@ -160,7 +174,7 @@ void execute() {
 		case CALL:
 			cpu->memory[cpu->sp] = cpu->pc + 1;
 			cpu->sp--;
-			cpu->pc = cpu->registers[iregister1];
+			cpu->pc = cpu->memory[cpu->pc + 1];
 			break;
 		case RET:
 			cpu->sp++;

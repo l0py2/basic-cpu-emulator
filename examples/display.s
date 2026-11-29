@@ -13,8 +13,6 @@ loop:
 
 	ADD R2 R2 R4 # display++
 loop_check:
-	LDI R8 loop
-	BRNE R8 R2 R3
+	BRNE R2 R3 loop
 	ADD R1 R1 R4 # pixel++
-	LDI R8 loop_start
-	JUMP R8
+	JUMP loop_start

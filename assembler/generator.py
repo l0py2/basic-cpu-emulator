@@ -117,17 +117,15 @@ class Generator:
                                 | self.consume_register() << 6
                             )
                         case 'JUMP':
-                            self.program.append(
-                                self.instructions['JUMP']
-                                | self.consume_register()
-                            )
+                            self.program.append(self.instructions['JUMP'])
+                            self.program.append(self.consume_value())
                         case 'BRNE':
                             self.program.append(
                                 self.instructions['BRNE']
                                 | self.consume_register()
                                 | self.consume_register() << 3
-                                | self.consume_register() << 6
                             )
+                            self.program.append(self.consume_value())
                         case 'LDM':
                             self.program.append(
                                 self.instructions['LDM']

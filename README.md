@@ -12,70 +12,65 @@
 
 ### Other
 
-| mnemonic | description  | result      |
-| -------- | ------------ | ----------- |
-| NOP      | no operation | PC = PC + 1 |
+| mnemonic | description  | result      | word count |
+| -------- | ------------ | ----------- | ---------- |
+| NOP      | no operation | PC = PC + 1 | 1          |
 
 ### Basic
 
-| mnemonic | description                          | result                         |
-| -------- | ------------------------------------ | ------------------------------ |
-| LDHI     | load immediate to register high byte | RX = imm << 8 \| (RX & 0x00ff) |
-| LDLI     | load immediate to register low byte  | RX = imm \| (RX & 0xff00)      |
+| mnemonic | description                          | result   | word count |
+| -------- | ------------------------------------ | -------- | ---------- |
+| LDI      | load immediate to register           | RX = imm | 2          |
 
 ### Arithmetic
 
-| mnemonic | description           | result       |
-| -------- | --------------------- | ------------ |
-| ADD      | add registers         | RX = RY + RZ |
-| SUB      | subtract registers    | RX = RY - RZ |
-| NEG      | unary negate register | RX = -RY     |
-| MULT     | multiply registers    | RX = RY * RZ |
-| DIV      | divide registers      | RX = RY / RZ |
-| REM      | registers remainder   | RX = RY % RZ |
+| mnemonic | description           | result       | word count |
+| -------- | --------------------- | ------------ | ---------- |
+| ADD      | add registers         | RX = RY + RZ | 1          |
+| SUB      | subtract registers    | RX = RY - RZ | 1          |
+| NEG      | unary negate register | RX = -RY     | 1          |
+| MULT     | multiply registers    | RX = RY * RZ | 1          |
+| DIV      | divide registers      | RX = RY / RZ | 1          |
+| REM      | registers remainder   | RX = RY % RZ | 1          |
 
 #### Bitwise
 
-| mnemonic | description | result         |
-| -------- | ----------- | -------------- |
-| NOT      |             | RX = ~RY       |
-| AND      |             | RX = RY & RZ   |
-| OR       |             | RX = RY \| RZ  |
-| XOR      |             | RX = RY ^ RZ   |
-| SL       |             | RX = RY << RZ  |
-| SR       |             | RX = RY >> RZ  |
+| mnemonic | description | result         | word count |
+| -------- | ----------- | -------------- | ---------- |
+| NOT      |             | RX = ~RY       | 1          |
+| AND      |             | RX = RY & RZ   | 1          |
+| OR       |             | RX = RY \| RZ  | 1          |
+| XOR      |             | RX = RY ^ RZ   | 1          |
+| SL       |             | RX = RY << RZ  | 1          |
+| SR       |             | RX = RY >> RZ  | 1          |
 
 ### Branching
 
-| mnemonic | description | result             |
-| -------- | ----------- | ------------------ |
-| JUMP     |             | PC = RX            |
-| BREQ     |             | RY == RZ ? PC = RX |
-| BRNE     |             | RY != RZ ? PC = RX |
-| BRGT     |             | RY > RZ ? PC = RX  |
-| BRLT     |             | RY < RZ ? PC = RX  |
+| mnemonic | description | result              | word count |
+| -------- | ----------- | ------------------- | ---------- |
+| JUMP     |             | PC = imm            | 2          |
+| BREQ     |             | RX == RY ? PC = imm | 2          |
+| BRNE     |             | RX != RY ? PC = imm | 2          |
+| BRGT     |             | RX > RY ? PC = imm  | 2          |
+| BRGE     |             | RX >= RY ? PC = imm | 2          |
+| BRLT     |             | RX < RY ? PC = imm  | 2          |
+| BRLE     |             | RX <= RY ? PC = imm | 2          |
 
 ### Memory
 
-| mnemonic | description | result         |
-| -------- | ----------- | -------------- |
-| LDM      |             | RX = mem\[RY\] |
-| SVM      |             | mem\[RY\] = RX |
+| mnemonic | description | result          | word count |
+| -------- | ----------- | --------------- | ---------- |
+| LDM      |             | RX = mem\[RY\]  | 1          |
+| SVM      |             | mem\[RY\] = RX  | 1          |
 
 ### Stack
 
-| mnemonic | description | result                                   |
-| -------- | ----------- | ---------------------------------------- |
-| PUSH     |             | mem\[SP\] = RX, SP = SP - 1              |
-| POP      |             | SP = SP + 1, RX = mem\[SP\]              |
-| CALL     |             | mem\[SP\] = PC + 1, SP = SP - 1, PC = RX |
-| RET      |             | SP = SP + 1, PC = mem\[SP\]              |
-
-## Multiple word instructions
-
-| mnemonic | description                | result   | word count |
-| -------- | -------------------------- | -------- | ---------- |
-| LDI      | load immediate to register | RX = imm | 2          |
+| mnemonic | description | result                                    | word count |
+| -------- | ----------- | ----------------------------------------- | ---------- |
+| PUSH     |             | mem\[SP\] = RX, SP = SP - 1               | 1          |
+| POP      |             | SP = SP + 1, RX = mem\[SP\]               | 1          |
+| CALL     |             | mem\[SP\] = PC + 1, SP = SP - 1, PC = imm | 2          |
+| RET      |             | SP = SP + 1, PC = mem\[SP\]               | 1          |
 
 ## Assembler directives
 

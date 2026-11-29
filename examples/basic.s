@@ -2,6 +2,5 @@ LDI R1 -1
 LDI R2 2
 ADD R3 R1 R2 # R1 = R1 + R2
 
-LDI R8 loop
 loop:
-	JUMP R8
+	JUMP loop
