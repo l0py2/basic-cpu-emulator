@@ -4,7 +4,6 @@ terminal:
 	.RESERVE 1600 # 80x20 terminal
 keyboard:
 	.RESERVE 1
-
 terminal_pointer:
 	.RESERVE 1
 

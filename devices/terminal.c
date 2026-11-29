@@ -34,7 +34,7 @@ int main(void) {
 		return 1;
 	}
 
-	cpu->instructions_per_cycle = REFRESH_RATE_MS * 1000;
+	cpu->instructions_per_cycle = REFRESH_RATE_MS * 100;
 	cpu->cycle_signal = 1;
 
 	initscr();

@@ -116,6 +116,13 @@ class Generator:
                                 | self.consume_register() << 3
                                 | self.consume_register() << 6
                             )
+                        case 'MULT':
+                            self.program.append(
+                                self.instructions['MULT']
+                                | self.consume_register()
+                                | self.consume_register() << 3
+                                | self.consume_register() << 6
+                            )
                         case 'JUMP':
                             self.program.append(self.instructions['JUMP'])
                             self.program.append(self.consume_value())
