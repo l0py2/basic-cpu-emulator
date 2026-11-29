@@ -7,7 +7,7 @@ class Token(NamedTuple):
     line: int
     column: int
 
-def tokenize(code, instructions, pseudo_instructions, registers):
+def tokenize(code, instructions, registers):
     token_specification = [
         ('COMMENT', r'#[^\n]*'),
         ('HEX_NUM', r'0x[0-9a-fA-F]+'),
@@ -35,8 +35,6 @@ def tokenize(code, instructions, pseudo_instructions, registers):
 
         if kind == 'ID' and value in instructions:
             kind = 'INSTRUCTION'
-        elif kind == 'ID' and value in pseudo_instructions:
-            kind = 'PSEUDO_INSTRUCTION'
         elif kind == 'ID' and value in registers:
             kind = 'REGISTER'
         elif kind == 'LABEL':

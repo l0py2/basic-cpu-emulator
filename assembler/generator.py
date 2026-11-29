@@ -1,8 +1,8 @@
 class Generator:
-    def __init__(self, tokens, instructions, pseudo_instructions, registers):
+    def __init__(self, tokens, instructions, instruction_word_count, registers):
         self.tokens = tokens
         self.instructions = instructions
-        self.pseudo_instructions = pseudo_instructions
+        self.instruction_word_count = instruction_word_count
         self.registers = registers
 
         self.iterator = 0
@@ -55,10 +55,7 @@ class Generator:
                     self.symbols[current_token.value] = current_address
                     current_token = self.consume_token()
                 case 'INSTRUCTION':
-                    current_address += 1
-                    current_token = self.consume_token()
-                case 'PSEUDO_INSTRUCTION':
-                    current_address += self.pseudo_instructions[current_token.value]
+                    current_address += self.instruction_word_count.get(current_token.value, 1)
                     current_token = self.consume_token()
                 case 'DIRECTIVE':
                     match current_token.value:
@@ -100,7 +97,9 @@ class Generator:
                                 + f' invalid directive on line {current_token.line}'
                             )
                 case 'INSTRUCTION':
-                    match current_token.value:
+                    mnemonic = current_token.value
+
+                    match mnemonic:
                         case 'NOP':
                             self.program.append(self.instructions['NOP'])
                         case 'LDHI':
@@ -146,31 +145,17 @@ class Generator:
                                 | self.consume_register() << 8
                                 | self.consume_register()
                             )
+                        case 'LDI':
+                            self.program.append(
+                                self.instructions['LDI']
+                                | self.consume_register() << 8
+                            )
+
+                            self.program.append(self.consume_value())
                         case _:
                             raise RuntimeError(f'Unknown instruction "{current_token.value}"')
 
-                    current_address += 1
-                    current_token = self.consume_token()
-                case 'PSEUDO_INSTRUCTION':
-                    match current_token.value:
-                        case 'LDI':
-                            register = self.consume_register()
-                            value = self.consume_value()
-
-                            self.program.append(
-                                self.instructions['LDHI']
-                                | register << 8
-                                | (value & 0xff00) >> 8
-                            )
-
-                            self.program.append(
-                                self.instructions['LDLI']
-                                | register << 8
-                                | value & 0x00ff
-                            )
-
-                            current_address += 2
-
+                    current_address += self.instruction_word_count.get(mnemonic, 1)
                     current_token = self.consume_token()
                 case _:
                     raise RuntimeError(

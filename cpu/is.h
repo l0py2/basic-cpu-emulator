@@ -35,7 +35,8 @@ typedef enum {
 	PUSH = 0b10110 << 11,
 	POP  = 0b10111 << 11,
 	CALL = 0b11000 << 11,
-	RET  = 0b11001 << 11
+	RET  = 0b11001 << 11,
+	LDI  = 0b11010 << 11
 } instruction;
 
 typedef enum {

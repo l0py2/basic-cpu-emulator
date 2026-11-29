@@ -10,4 +10,4 @@
 - [ ] Convert SP register to a general register
 - [ ] Memory mapped terminal 80x20 cells
 - [x] Clock based on a flag for example: cycle == true ? execute n instructions and cycle = false
-- [ ] Multiple word instruction
+- [x] Multiple word instruction

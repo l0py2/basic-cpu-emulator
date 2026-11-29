@@ -49,11 +49,12 @@ instructions = {
 	'PUSH': 0b10110 << 11,
 	'POP' : 0b10111 << 11,
 	'CALL': 0b11000 << 11,
-	'RET' : 0b11001 << 11
+	'RET' : 0b11001 << 11,
+    'LDI' : 0b11010 << 11
 }
 
 # name: instruction count
-pseudo_instructions = {
+instruction_word_count = {
     'LDI': 2
 }
 
@@ -71,6 +72,6 @@ registers = {
 
 src = read_file(argv[1])
 
-tokens = tokenize(src, instructions, pseudo_instructions, registers)
-generator = Generator(tokens, instructions, pseudo_instructions, registers)
+tokens = tokenize(src, instructions, registers)
+generator = Generator(tokens, instructions, instruction_word_count, registers)
 write_program_file(argv[2], generator.program)

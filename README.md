@@ -4,7 +4,7 @@
 
 - [https://docs.python.org/3/library/re.html#writing-a-tokenizer](https://docs.python.org/3/library/re.html#writing-a-tokenizer)
 
-## Instructions
+## Single word instructions
 
 ### Format
 
@@ -71,11 +71,11 @@
 | CALL     |             | mem\[SP\] = PC + 1, SP = SP - 1, PC = RX |
 | RET      |             | SP = SP + 1, PC = mem\[SP\]              |
 
-## Pseudo instructions
+## Multiple word instructions
 
-| mnemonic | description                | real instructions |
-| -------- | -------------------------- | ----------------- |
-| LDI      | load immediate to register | LDHI + LDLI       |
+| mnemonic | description                | result   | word count |
+| -------- | -------------------------- | -------- | ---------- |
+| LDI      | load immediate to register | RX = imm | 2          |
 
 ## Assembler directives
 

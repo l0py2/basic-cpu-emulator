@@ -170,6 +170,10 @@ void execute() {
 			cpu->sp++;
 			cpu->pc = cpu->memory[cpu->sp];
 			break;
+		case LDI:
+			cpu->registers[iregister1] = cpu->memory[cpu->pc + 1];
+			cpu->pc += 2;
+			break;
 		default:
 			printf("Unknown instruction: %4X\n", cpu->memory[cpu->pc]);
 			cpu->pc++;
