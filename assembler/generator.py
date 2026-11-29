@@ -119,6 +119,13 @@ class Generator:
                         case 'JUMP':
                             self.program.append(self.instructions['JUMP'])
                             self.program.append(self.consume_value())
+                        case 'BREQ':
+                            self.program.append(
+                                self.instructions['BREQ']
+                                | self.consume_register()
+                                | self.consume_register() << 3
+                            )
+                            self.program.append(self.consume_value())
                         case 'BRNE':
                             self.program.append(
                                 self.instructions['BRNE']
@@ -138,6 +145,11 @@ class Generator:
                                 | self.consume_register()
                                 | self.consume_register() << 3
                             )
+                        case 'CALL':
+                            self.program.append(self.instructions['CALL'])
+                            self.program.append(self.consume_value())
+                        case 'RET':
+                            self.program.append(self.instructions['RET'])
                         case _:
                             raise RuntimeError(f'Unknown instruction "{current_token.value}"')
 

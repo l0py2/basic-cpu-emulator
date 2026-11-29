@@ -1,7 +1,7 @@
 debug-cpu
 auto-cpu
-char-display
 display
+terminal
 
 *.o
 *.bin

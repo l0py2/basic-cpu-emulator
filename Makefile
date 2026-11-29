@@ -1,6 +1,6 @@
 ASSEMBLER := assembler/assembler.py
 OUT_DIR := out
-OUT := debug-cpu auto-cpu char-display display
+OUT := debug-cpu auto-cpu display terminal
 
 CFLAGS := -Wall
 
@@ -24,11 +24,11 @@ debug-cpu: $(OUT_DIR)/debug-cpu.o $(OUT_DIR)/cpu-ui.o $(OUT_DIR)/cpu-core.o
 auto-cpu: $(OUT_DIR)/auto-cpu.o $(OUT_DIR)/cpu-core.o
 	$(CC) -o $@ $^
 
-char-display: $(OUT_DIR)/char-display.o
-	$(CC) -o $@ $^
-
 display: $(OUT_DIR)/display.o
 	$(CC) `pkg-config --libs raylib` -o $@ $^
+
+terminal: $(OUT_DIR)/terminal.o
+	$(CC) `pkg-config --libs ncurses` -o $@ $^
 
 $(OUT_DIR)/debug-cpu.o: cpu/debug-cpu.c cpu/is.h cpu/cpu-ui.h cpu/cpu-core.h
 $(OUT_DIR)/auto-cpu.o: cpu/auto-cpu.c cpu/is.h cpu/cpu-core.h
@@ -36,8 +36,8 @@ $(OUT_DIR)/auto-cpu.o: cpu/auto-cpu.c cpu/is.h cpu/cpu-core.h
 $(OUT_DIR)/cpu-core.o: cpu/cpu-core.c cpu/is.h
 $(OUT_DIR)/cpu-ui.o: cpu/cpu-ui.c cpu/is.h
 
-$(OUT_DIR)/char-display.o: devices/char-display.c cpu/is.h
 $(OUT_DIR)/display.o: devices/display.c cpu/is.h
+$(OUT_DIR)/terminal.o: devices/terminal.c cpu/is.h
 
 $(OUT_DIR)/%.o: */%.c | $(OUT_DIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
