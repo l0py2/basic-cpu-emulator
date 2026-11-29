@@ -47,22 +47,18 @@ void execute() {
 	word iregister1, iregister2, iregister3;
 	word ivalue;
 
-	ivalue = cpu->memory[cpu->pc] & 0xff;
-	iregister1 = (cpu->memory[cpu->pc] >> 8) & 0b111;
-	iregister2 = ivalue & 0b111;
-	iregister3 = (ivalue >> 3) & 0b111;
+	ivalue = cpu->memory[cpu->pc] & 0x01ff;
+	iregister1 = ivalue & 0b111;
+	iregister2 = (ivalue >> 3) & 0b111;
+	iregister3 = (ivalue >> 6) & 0b111;
 
-	switch(cpu->memory[cpu->pc] & (0b11111 << 11)) {
+	switch(cpu->memory[cpu->pc] & (0b1111111 << 9)) {
 		case NOP:
 			cpu->pc++;
 			break;
-		case LDHI:
-			cpu->registers[iregister1] = (ivalue << 8) | (cpu->registers[iregister1] & 0xff);
-			cpu->pc++;
-			break;
-		case LDLI:
-			cpu->registers[iregister1] = ivalue | (cpu->registers[iregister1] & 0xff00);
-			cpu->pc++;
+		case LDI:
+			cpu->registers[iregister1] = cpu->memory[cpu->pc + 1];
+			cpu->pc += 2;
 			break;
 		case ADD:
 			cpu->registers[iregister1] = cpu->registers[iregister2] + cpu->registers[iregister3];
@@ -169,10 +165,6 @@ void execute() {
 		case RET:
 			cpu->sp++;
 			cpu->pc = cpu->memory[cpu->sp];
-			break;
-		case LDI:
-			cpu->registers[iregister1] = cpu->memory[cpu->pc + 1];
-			cpu->pc += 2;
 			break;
 		default:
 			printf("Unknown instruction: %4X\n", cpu->memory[cpu->pc]);

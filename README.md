@@ -8,7 +8,7 @@
 
 ### Format
 
-**\[opcode 5 bits\] \[register 3 bits\] \[value 8 bits\]**
+**\[opcode 7 bits\] \[register Z 3 bits\] \[register Y 3 bits\] \[register X 3 bits\]**
 
 ### Other
 

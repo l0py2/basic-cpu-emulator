@@ -102,56 +102,44 @@ class Generator:
                     match mnemonic:
                         case 'NOP':
                             self.program.append(self.instructions['NOP'])
-                        case 'LDHI':
+                        case 'LDI':
                             self.program.append(
-                                self.instructions['LDHI']
-                                | self.consume_register() << 8
-                                | self.consume_value()
+                                self.instructions['LDI']
+                                | self.consume_register()
                             )
-                        case 'LDLI':
-                            self.program.append(
-                                self.instructions['LDLI']
-                                | self.consume_register() << 8
-                                | self.consume_value()
-                            )
+
+                            self.program.append(self.consume_value())
                         case 'ADD':
                             self.program.append(
                                 self.instructions['ADD']
-                                | self.consume_register() << 8
-                                | self.consume_register() << 3
                                 | self.consume_register()
+                                | self.consume_register() << 3
+                                | self.consume_register() << 6
                             )
                         case 'JUMP':
                             self.program.append(
                                 self.instructions['JUMP']
-                                | self.consume_register() << 8
+                                | self.consume_register()
                             )
                         case 'BRNE':
                             self.program.append(
                                 self.instructions['BRNE']
-                                | self.consume_register() << 8
-                                | self.consume_register() << 3
                                 | self.consume_register()
+                                | self.consume_register() << 3
+                                | self.consume_register() << 6
                             )
                         case 'LDM':
                             self.program.append(
                                 self.instructions['LDM']
-                                | self.consume_register() << 8
                                 | self.consume_register()
+                                | self.consume_register() << 3
                             )
                         case 'SVM':
                             self.program.append(
                                 self.instructions['SVM']
-                                | self.consume_register() << 8
                                 | self.consume_register()
+                                | self.consume_register() << 3
                             )
-                        case 'LDI':
-                            self.program.append(
-                                self.instructions['LDI']
-                                | self.consume_register() << 8
-                            )
-
-                            self.program.append(self.consume_value())
                         case _:
                             raise RuntimeError(f'Unknown instruction "{current_token.value}"')
 
